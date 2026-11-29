@@ -1,0 +1,54 @@
+{
+  "name": "mylang-support",
+  "displayName": "MyLang Language Support",
+  "description": "Поддержка языка MyLang: подсветка, автодополнение, диагностика",
+  "version": "0.1.0",
+  "publisher": "your-publisher-id",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages"],
+  "activationEvents": [
+    "onLanguage:mylang"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "mylang",
+        "aliases": ["MyLang", "mylang"],
+        "extensions": [".mylang"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mylang",
+        "scopeName": "source.mylang",
+        "path": "./syntaxes/mylang.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "MyLang",
+      "properties": {
+        "mylang.server.path": {
+          "type": "string",
+          "default": "",
+          "description": "Путь к исполняемому файлу Language Server (MyLanguageServer.dll). Если пусто — используется путь по умолчанию."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.0",
+    "@vscode/vsce": "^3.0.0"
+  }
+}
