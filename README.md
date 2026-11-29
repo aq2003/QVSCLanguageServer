@@ -1,4 +1,4 @@
-# MyLang — Language Server + VS Code Extension
+# QL — Grammar, Compiler, Language Server + VS Code Extension
 
 Решение для Visual Studio, которое реализует Language Server Protocol (LSP)
 и расширение для VS Code, поддерживающее собственный язык программирования.
